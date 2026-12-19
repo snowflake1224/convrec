@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env
+data/raw/
+data/work/
+artifacts/poetry/memory/
+.streamlit/secrets.toml

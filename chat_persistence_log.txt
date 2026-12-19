@@ -1,0 +1,31 @@
+=== process 1 (new user; tells us the books they like) ===
+convrec chat as 'persist-check' (session 1, extractor=rule). Empty line or 'quit' to leave.
+I remember: classics, children, childhood, humor, young adult, kids books, shel silverstein
+  1. Brown Girl Dreaming - Jacqueline Woodson  [young adult, children]
+  2. Leaves of Grass - Walt Whitman  [classics]
+  3. A Giraffe and a Half - Shel Silverstein  [humor, children, kids books]
+  4. Runny Babbit: A Billy Sook - Shel Silverstein  [humor, children, kids books]
+  5. A Child's Garden of Verses - Robert Louis Stevenson  [classics, children, kids books]
+you>   (memory) [reversal] dislike tag=classics vs long-term tag::classics (w=+3.00) -> routed_to_session
+  1. Don't Bump the Glump! and Other Fantasies - Shel Silverstein  [humor, shel silverstein, children]
+  2. The New Kid on the Block - Jack Prelutsky  [humor, children, childhood]
+  3. A Pizza the Size of the Sun - Jack Prelutsky  [humor, children, childhood]
+  4. On Quiet Nights - Till Lindemann  []
+  5. Travelling light - Vickie Johnstone  []
+bot> Do you want something related to 'picture book'?
+you> memory saved to /tmp/scratch/work/memory
+-> memory file written: n_sessions=1, long-term entries=7, liked books kept=3, last_shown kept=5
+
+=== process 2 (separate process; no --liked, refers to 'the last one') ===
+convrec chat as 'persist-check' (session 2, extractor=rule). Empty line or 'quit' to leave.
+I remember: classics, children, childhood, humor, young adult, kids books, shel silverstein
+  (comparative) Comparative: 'Don't Bump the Glump! and Other Fantasies' (last_shown) -> more funny [rule]
+  1. The Divine Comedy - Dante Alighieri  [classics]
+  2. A Giraffe and a Half - Shel Silverstein  [humor, children, kids books]
+  3. Runny Babbit: A Billy Sook - Shel Silverstein  [humor, children, kids books]
+  4. The New Kid on the Block - Jack Prelutsky  [humor, children, childhood]
+  5. The Comedy of Errors - William Shakespeare  [classics]
+you> memory saved to /tmp/scratch/work/memory
+-> after process 2: n_sessions=2
+
+PASS: memory persisted across two separate processes

@@ -1,0 +1,93 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /tmp/scratch/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /cursor/stores/bc-b043566e-dbcb-4767-809b-5c4a1f168af2/docs/convrec
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.15.1, anyio-4.16.0
+collecting ... collected 68 items
+
+tests/test_comparative.py::test_rule_comparatives[funnier than the last one-funny-1-last_shown] PASSED [  1%]
+tests/test_comparative.py::test_rule_comparatives[Darker than that, please-dark-1-last_shown] PASSED [  2%]
+tests/test_comparative.py::test_rule_comparatives[something lighter-light-1-last_shown] PASSED [  4%]
+tests/test_comparative.py::test_rule_comparatives[a bit more hopeful-hopeful-1-last_shown] PASSED [  5%]
+tests/test_comparative.py::test_rule_comparatives[less sad than that-sad--1-last_shown] PASSED [  7%]
+tests/test_comparative.py::test_rule_comparatives[not as dark as that-dark--1-last_shown] PASSED [  8%]
+tests/test_comparative.py::test_rule_comparatives[More romantic than the last one I read-romantic-1-last_liked] PASSED [ 10%]
+tests/test_comparative.py::test_rule_comparatives[make it creepier-creepy-1-last_shown] PASSED [ 11%]
+tests/test_comparative.py::test_rule_comparative_false_positives[I'd like something more about love] PASSED [ 13%]
+tests/test_comparative.py::test_rule_comparative_false_positives[I want more fantasy] PASSED [ 14%]
+tests/test_comparative.py::test_rule_comparative_false_positives[Recommend me some poetry] PASSED [ 16%]
+tests/test_comparative.py::test_rule_comparative_false_positives[I love dark poetry] PASSED [ 17%]
+tests/test_comparative.py::test_rule_comparative_false_positives[better than that] PASSED [ 19%]
+tests/test_comparative.py::test_rule_comparative_false_positives[Not in the mood for romance today] PASSED [ 20%]
+tests/test_comparative.py::test_rule_named_anchor_and_author PASSED      [ 22%]
+tests/test_comparative.py::test_numeric_spec PASSED                      [ 23%]
+tests/test_comparative.py::test_rocchio_moves_toward_and_away PASSED     [ 25%]
+tests/test_comparative.py::test_rule_parse_drops_attribute_keywords_but_keeps_real_prefs PASSED [ 26%]
+tests/test_comparative.py::test_llm_comparative_grounding_and_fallbacks PASSED [ 27%]
+tests/test_comparative.py::test_anchor_resolution_last_shown_liked_named PASSED [ 29%]
+tests/test_comparative.py::test_comparative_without_any_anchor_degrades_to_keyword PASSED [ 30%]
+tests/test_comparative.py::test_comparative_changes_ranking_and_feeds_features PASSED [ 32%]
+tests/test_comparative.py::test_numeric_comparative_filters_by_pages PASSED [ 33%]
+tests/test_comparative.py::test_cue_widens_the_pivot_test PASSED         [ 35%]
+tests/test_comparative.py::test_two_session_persistence_across_fresh_objects PASSED [ 36%]
+tests/test_demo_app.py::test_validate_artifacts_ok PASSED                [ 38%]
+tests/test_demo_app.py::test_validate_artifacts_missing PASSED           [ 39%]
+tests/test_demo_app.py::test_validate_artifacts_absent PASSED            [ 41%]
+tests/test_demo_app.py::test_scenario_utterances_parse PASSED            [ 42%]
+tests/test_demo_app.py::test_full_scenario_contradiction_and_before_after PASSED [ 44%]
+tests/test_demo_app.py::test_persistence_across_service_instances PASSED [ 45%]
+tests/test_demo_app.py::test_reset_clears_only_demo_user PASSED          [ 47%]
+tests/test_demo_app.py::test_streamlit_rerun_does_not_double_apply PASSED [ 48%]
+tests/test_demo_app.py::test_trace_only_real_fields PASSED               [ 50%]
+tests/test_demo_app.py::test_no_like_dislike_api_required PASSED         [ 51%]
+tests/test_extractor.py::test_rule_polarity_lists_and_scope PASSED       [ 52%]
+tests/test_extractor.py::test_rule_not_in_the_mood_then_want PASSED      [ 54%]
+tests/test_extractor.py::test_rule_instead_of_and_author PASSED          [ 55%]
+tests/test_extractor.py::test_rule_lasting_scope PASSED                  [ 57%]
+tests/test_extractor.py::test_llm_extractor_grounds_and_validates PASSED [ 58%]
+tests/test_extractor.py::test_llm_extractor_falls_back_on_garbage_and_errors PASSED [ 60%]
+tests/test_extractor.py::test_build_extractor_auto_without_key PASSED    [ 61%]
+tests/test_llm.py::test_openai_compatible_request_shape_and_structured_intent PASSED [ 63%]
+tests/test_llm.py::test_anthropic_request_shape PASSED                   [ 64%]
+tests/test_llm.py::test_provider_detection PASSED                        [ 66%]
+tests/test_llm.py::test_http_error_falls_back_and_never_leaks_the_key PASSED [ 67%]
+tests/test_llm.py::test_secret_never_written_or_printed PASSED           [ 69%]
+tests/test_llm.py::test_colab_secrets_load_without_printing PASSED       [ 70%]
+tests/test_llm.py::test_load_colab_secrets_is_a_noop_outside_colab PASSED [ 72%]
+tests/test_memory.py::test_decay_applies_once_per_session PASSED         [ 73%]
+tests/test_memory.py::test_reversal_goes_to_session_not_long_term PASSED [ 75%]
+tests/test_memory.py::test_flat_memory_overwrites_long_term PASSED       [ 76%]
+tests/test_memory.py::test_alias_value_conflicts_via_similarity PASSED   [ 77%]
+tests/test_memory.py::test_pivot_to_dissimilar_new_interest PASSED       [ 79%]
+tests/test_memory.py::test_lasting_statement_promotes_immediately PASSED [ 80%]
+tests/test_memory.py::test_repeated_contradiction_in_two_sessions_promotes PASSED [ 82%]
+tests/test_memory.py::test_now_scope_never_promotes PASSED               [ 83%]
+tests/test_memory.py::test_consistent_preference_reinforces_long_term PASSED [ 85%]
+tests/test_memory.py::test_session_window PASSED                         [ 86%]
+tests/test_memory.py::test_persistence_roundtrip PASSED                  [ 88%]
+tests/test_system.py::test_als_orientation_regression PASSED             [ 89%]
+tests/test_system.py::test_temporal_split_has_no_leakage PASSED          [ 91%]
+tests/test_system.py::test_canon_tag_and_shelf_filter PASSED             [ 92%]
+tests/test_system.py::test_policy_entropy_and_question_selection PASSED  [ 94%]
+tests/test_system.py::test_recommendations_exclude_history_and_respect_negatives PASSED [ 95%]
+tests/test_system.py::test_second_request_does_not_repeat_shown_books PASSED [ 97%]
+tests/test_system.py::test_contradiction_end_to_end_two_sessions PASSED  [ 98%]
+tests/test_system.py::test_question_yes_no_resolution PASSED             [100%]
+
+=============================== warnings summary ===============================
+tests/test_demo_app.py::test_full_scenario_contradiction_and_before_after
+tests/test_demo_app.py::test_persistence_across_service_instances
+tests/test_demo_app.py::test_reset_clears_only_demo_user
+tests/test_demo_app.py::test_streamlit_rerun_does_not_double_apply
+tests/test_demo_app.py::test_trace_only_real_fields
+  /cursor/stores/bc-b043566e-dbcb-4767-809b-5c4a1f168af2/docs/convrec/convrec/encoder.py:24: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+    self.dim = self._m.get_sentence_embedding_dimension()
+
+../../../../../tmp/scratch/venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /tmp/scratch/venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /cursor/stores/bc-b043566e-dbcb-4767-809b-5c4a1f168af2/docs/convrec/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/cursor/stores/bc-b043566e-dbcb-4767-809b-5c4a1f168af2/docs/convrec/pytest-cache-files-x6wnhpeb'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 68 passed, 6 warnings in 26.38s ========================

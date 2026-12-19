@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: convrec
+Version: 0.2.0
+Summary: Conversational book recommender: pluggable preference extractor, dual memory, contradiction handling, LambdaRank
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: pyarrow
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Requires-Dist: joblib
+Requires-Dist: hnswlib
+Requires-Dist: lightgbm
+Requires-Dist: implicit
+Requires-Dist: sentence-transformers
+Requires-Dist: torch
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
+Provides-Extra: demo
+Requires-Dist: streamlit>=1.28; extra == "demo"
+Provides-Extra: all
+Requires-Dist: pytest; extra == "all"
+Requires-Dist: streamlit>=1.28; extra == "all"

@@ -1,0 +1,32 @@
+{
+  "raw_dir": "",
+  "work_dir": "/cursor/stores/bc-b043566e-dbcb-4767-809b-5c4a1f168af2/docs/convrec/artifacts/poetry",
+  "genres": [
+    "poetry"
+  ],
+  "min_work_interactions": 20,
+  "min_user_interactions": 10,
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "embed_max_len": 128,
+  "alpha_sem": 0.6,
+  "hnsw_m": 32,
+  "hnsw_ef_construction": 200,
+  "hnsw_ef": 128,
+  "tfidf_max_features": 100000,
+  "gamma": 0.95,
+  "window": 12,
+  "tau": 0.35,
+  "tau_percentile": 5.0,
+  "tau_calibrated": 0.44702320396900175,
+  "related_sim": 0.8,
+  "session_override": 0.25,
+  "promote_sessions": 2,
+  "theta": 0.7,
+  "max_questions": 3,
+  "n_candidates": 300,
+  "ltr_rounds": 400,
+  "ltr_early_stop": 40,
+  "holdout_frac": 0.2,
+  "positive_rating": 4,
+  "seed": 42
+}

@@ -1,0 +1,37 @@
+# DemoService 3-session scenario (same path as Streamlit buttons), poetry artifacts load-only
+# CONVREC_ARTIFACTS_DIR=.../artifacts/poetry
+
+=== Session 1 — classics preference
+USER: I'd like something about classics.
+contradiction: False events: [('consistent', 'added_to_long_term', '')]
+M^L classics: 3.0
+eff classics/beat: 3.65 1.33
+  1. Leaves of Grass | Walt Whitman | score=0.971 | why=['classics', 'literature', 'american']
+  2. A Coney Island of the Mind | Lawrence Ferlinghetti | score=0.941 | why=['classics', 'literature', 'beat']
+  3. Reality Sandwiches | Allen Ginsberg | score=0.928 | why=['classics', 'beat', 'american']
+  4. Mexico City Blues | Jack Kerouac | score=0.890 | why=['classics', 'beat', 'american']
+  5. Collected Poems, 1947-1980 | Allen Ginsberg | score=0.830 | why=['classics', 'literature', 'beat']
+candidates: 379
+
+=== Session 2 — contradiction
+USER: I'm not in the mood for classics today, I want something beat this time.
+contradiction: True events: [('reversal', 'routed_to_session', 'tag::classics'), ...]
+M^L classics: 2.85 (still positive in long-term)
+eff classics/beat: -0.7 1.92 (session dislike wins)
+  1. The Jack Kerouac Collection | Jack Kerouac | score=1.324 | why=['beat']
+  2. Riprap and Cold Mountain Poems | Gary Snyder | score=0.978 | why=['beat']
+  3. A Far Rockaway of the Heart | Lawrence Ferlinghetti | score=0.891 | why=['beat']
+  4. Some of the Dharma | Jack Kerouac | score=0.820 | why=['beat', 'literature']
+  5. Planet News | Allen Ginsberg | score=0.779 | why=['beat', 'literature', 'american']
+candidates: 314
+
+=== Session 3 — long-term influence
+USER: Recommend me something good.
+M^L classics: 2.71
+eff classics/beat: 2.71 1.20
+  1. Leaves of Grass | Walt Whitman | why=['classics', ...]
+  ... classics returns in top recommendations after the temporary pivot
+candidates: 387
+
+Streamlit: streamlit run app.py --server.port 8501 → HTTP 200
+pytest: 68 passed (58 package + 10 demo)

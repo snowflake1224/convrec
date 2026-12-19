@@ -1,0 +1,86 @@
+User 97431b44... has read 24 books; dominant liked tag A='classics', later-liked tag B='beat'
+
+======== SESSION 1 - ordinary request
+USER: I'd like something about classics.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 22664.53it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/tmp/scratch/convrec_proj/convrec/encoder.py:24: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.dim = self._m.get_sentence_embedding_dimension()
+
+--- SESSION 1 - ordinary request
+  extracted: +tag:classics(unspecified,0.65)
+  1. Leaves of Grass - Walt Whitman  [classics, literature, american]
+  2. A Coney Island of the Mind - Lawrence Ferlinghetti  [classics, literature, beat]
+  3. Reality Sandwiches - Allen Ginsberg  [classics, beat, american]
+  4. Mexico City Blues - Jack Kerouac  [classics, beat, american]
+  5. Collected Poems, 1947-1980 - Allen Ginsberg  [classics, literature, beat]
+  BOT asks: Do you want something related to 'poesia'?
+  long-term memory: classics=+3.00, literature=+2.17, beat=+1.33, american=+1.33, american literature=+1.00, history=+0.67
+
+======== SESSION 2 - contradicts long-term taste
+USER: I'm not in the mood for classics today, I want something beat this time.
+
+--- SESSION 2 - contradicts long-term taste
+  extracted: -tag:classics(now,0.70); +tag:beat(now,0.65)
+  memory: [reversal] dislike tag=classics vs long-term tag::classics (w=+2.85) -> routed_to_session
+  1. The Jack Kerouac Collection - Jack Kerouac  [beat]
+  2. Riprap and Cold Mountain Poems - Gary Snyder  [beat]
+  3. A Far Rockaway of the Heart - Lawrence Ferlinghetti  [beat]
+  4. Some of the Dharma - Jack Kerouac  [beat, literature]
+  5. Planet News - Allen Ginsberg  [beat, literature, american]
+  BOT asks: Would you like books by Jack Kerouac?
+  long-term memory: classics=+2.85, literature=+2.06, beat=+1.27, american=+1.27, american literature=+0.95, history=+0.63
+
+======== SESSION 2, user answers the scope question
+USER: just for now
+
+--- SESSION 2, user answers the scope question
+  extracted: (none)
+  memory: [reversal] dislike tag=classics vs long-term tag::classics (w=+2.85) -> routed_to_session
+  1. The Happy Birthday of Death - Gregory Corso  [beat, american]
+  2. Women of the Beat Generation: The Writers, Artists and  - Brenda Knight  [beat]
+  3. Dinners and Nightmares - Diane di Prima  [beat]
+  4. Poetry as Insurgent Art - Lawrence Ferlinghetti  [beat]
+  5. Illuminated Poems - Allen Ginsberg  [beat]
+  BOT asks: Do you want something related to 'american'?
+  long-term memory: classics=+2.85, literature=+2.06, beat=+1.27, american=+1.27, american literature=+0.95, history=+0.63
+
+======== SESSION 3 - next day, no statement
+USER: Recommend me something good.
+
+--- SESSION 3 - next day, no statement
+  extracted: (none)
+  1. Leaves of Grass - Walt Whitman  [classics, literature, american]
+  2. Mexico City Blues - Jack Kerouac  [classics, beat, american]
+  3. Collected Poems, 1947-1980 - Allen Ginsberg  [classics, literature, beat]
+  4. A Coney Island of the Mind - Lawrence Ferlinghetti  [classics, literature, beat]
+  5. Inferno (The Divine Comedy #1) - Dante Alighieri  [classics, literature, fantasy]
+  BOT asks: Do you want something related to 'philosophy'?
+  long-term memory: classics=+2.71, literature=+1.96, beat=+1.20, american=+1.20, american literature=+0.90, history=+0.60
+
+======== SESSION 4 - same pivot again (2nd distinct session)
+USER: Not classics for me, I want beat instead.
+
+--- SESSION 4 - same pivot again (2nd distinct session)
+  extracted: -tag:classics(unspecified,0.70); +tag:beat(unspecified,0.75)
+  memory: [promoted] dislike tag=classics vs long-term tag::classics (w=+2.57) -> promoted
+  1. A Coney Island of the Mind - Lawrence Ferlinghetti  [beat, literature, american]
+  2. Collected Poems, 1947-1980 - Allen Ginsberg  [beat, literature, american]
+  3. Collected Poems 1947-1997 - Allen Ginsberg  [beat, literature, american]
+  4. Mexico City Blues - Jack Kerouac  [beat, american, american literature]
+  5. The Portable Beat Reader - Ann Charters  [beat, literature]
+  BOT asks: Would you like books by Lawrence Ferlinghetti?
+  long-term memory: beat=+1.89, literature=+1.86, american=+1.14, classics=-1.05, american literature=+0.86, history=+0.57
+
+======== SESSION 5 - no statement: has the change become lasting?
+USER: Recommend me something good.
+
+--- SESSION 5 - no statement: has the change become lasting?
+  extracted: (none)
+  1. A Coney Island of the Mind - Lawrence Ferlinghetti  [beat, literature, american]
+  2. Mexico City Blues - Jack Kerouac  [beat, american, american literature]
+  3. Collected Poems, 1947-1980 - Allen Ginsberg  [beat, literature, american]
+  4. Pomes All Sizes - Jack Kerouac  [beat, american]
+  5. Some of the Dharma - Jack Kerouac  [beat, literature, philosophy]
+  BOT asks: Would you like books by Lawrence Ferlinghetti?
+  long-term memory: beat=+1.80, literature=+1.76, american=+1.09, classics=-1.00, american literature=+0.81, history=+0.54
